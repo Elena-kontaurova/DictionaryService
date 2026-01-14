@@ -4,6 +4,7 @@ gradle
 gradlew.bat
 gradlew
 settings.gradle
+dictionaryService.txt
 
 .gradle
 build/
