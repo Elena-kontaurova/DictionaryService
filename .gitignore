@@ -5,6 +5,8 @@ gradlew.bat
 gradlew
 settings.gradle
 dictionaryService.txt
+латинский.txt
+числовой.txt
 
 .gradle
 build/
