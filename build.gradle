@@ -1,11 +1,8 @@
 plugins {
     id 'java'
-    id 'application'
-}
-
-application {
-    mainClass = 'lenok.dictService.Main'
-    applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
+    id 'org.springframework.boot' version '3.5.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id("io.freefair.lombok") version "8.6"
 }
 
 group = 'lenok.dictService'
@@ -15,20 +12,16 @@ repositories {
     mavenCentral()
 }
 
-dependencies { }
-
-// Установка кодировки для всех задач компиляции
-tasks.withType(AbstractCompile).configureEach {
-    options.encoding = "UTF-8"
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation('org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.14')
+    implementation("com.mysql:mysql-connector-j:9.5.0")
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+    annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
 }
 
-// Настройка кодировки для всех задач запуска Java
-tasks.withType(JavaExec).configureEach {
-    systemProperty "file.encoding", "utf-8"
-}
-
-// Конфигурация для задачи run
-tasks.named('run').configure {
-    standardInput = System.in
-    standardOutput = System.out
-}
