@@ -3,10 +3,13 @@ package lenok.dictService.consoleUi;
 import lenok.dictService.core.dictionary.Dictionary;
 import lenok.dictService.core.exception.IncorrectDictionaryKeyException;
 import lenok.dictService.core.storage.DictionaryStorage;
+import org.springframework.stereotype.Component;
 
+@Component
 public class NumericDictionary extends Dictionary {
-    public NumericDictionary(DictionaryStorage storage) {
-        super(storage);
+
+    public NumericDictionary(DictionaryStorage numericDictionaryStorage) {
+        super(numericDictionaryStorage);
     }
 
     @Override

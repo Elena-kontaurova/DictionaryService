@@ -3,11 +3,13 @@ package lenok.dictService.consoleUi;
 import lenok.dictService.core.dictionary.Dictionary;
 import lenok.dictService.core.exception.IncorrectDictionaryKeyException;
 import lenok.dictService.core.storage.DictionaryStorage;
+import org.springframework.stereotype.Component;
 
+@Component
 public class EnglishDictionary extends Dictionary {
 
-    public EnglishDictionary(DictionaryStorage storage) {
-        super(storage);
+    public EnglishDictionary(DictionaryStorage englishDictionaryStorage) {
+        super(englishDictionaryStorage);
     }
 
     @Override

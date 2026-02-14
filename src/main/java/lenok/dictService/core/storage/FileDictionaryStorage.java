@@ -20,17 +20,18 @@ public class FileDictionaryStorage implements DictionaryStorage {
         File file = new File(filePath);
         try {
             file.createNewFile();
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             throw new DictionaryStorageException("Ошибка при создании файла");
         }
 
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             br.lines().forEach(line -> {
-                dictionary.put(line.split(":")[0], line.split(":")[1]);
+                String[] parts = line.split(":", 2);
+                if (parts.length == 2) {
+                    dictionary.put(parts[0], parts[1]);
+                }
             });
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             throw new DictionaryStorageException("Ошибка при чтении файла");
         }
 
@@ -43,10 +44,10 @@ public class FileDictionaryStorage implements DictionaryStorage {
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
             for (Map.Entry<String, String> entry : dictionary.entrySet()) {
-                bw.write(entry.getKey() + ":" + entry.getValue() + "\n");
+                bw.write(entry.getKey() + ":" + entry.getValue());
+                bw.newLine();
             }
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             throw new DictionaryStorageException("Ошибка при сохранении файла");
         }
     }

@@ -4,32 +4,37 @@ import lenok.dictService.core.dictionary.Dictionary;
 import lenok.dictService.core.exception.DictionaryKeyNotFoundException;
 import lenok.dictService.core.exception.DictionaryStorageException;
 import lenok.dictService.core.exception.IncorrectDictionaryKeyException;
-import lenok.dictService.core.storage.DictionaryStorage;
-import lenok.dictService.core.storage.FileDictionaryStorage;
+import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+@Component
 public class DictionaryConsoleApp {
-    private final BufferedReader consoleIn = new BufferedReader(new InputStreamReader(System.in));
+    private final Dictionary englishDictionary;
+    private final Dictionary numericDictionary;
+
     private Dictionary dictionary;
+
+    private final BufferedReader consoleIn = new BufferedReader(new InputStreamReader(System.in));
+
+    public DictionaryConsoleApp(Dictionary englishDictionary, Dictionary numericDictionary) {
+        this.englishDictionary = englishDictionary;
+        this.numericDictionary = numericDictionary;
+    }
 
     public void start() throws IOException {
         while (true) {
             System.out.println("Введите цифру для выбора словаря: 1 - латинский 2 - числовой.");
             String choice = consoleIn.readLine();
             if (choice.equals("1")) {
-                DictionaryStorage storage = new FileDictionaryStorage("латинский.txt");
-                dictionary = new EnglishDictionary(storage);
+                dictionary = englishDictionary;
+                menu();
+            } else if (choice.equals("2")) {
+                dictionary = numericDictionary;
                 menu();
             }
-            else if (choice.equals("2")) {
-                DictionaryStorage storage = new FileDictionaryStorage("числовой.txt");
-                dictionary = new NumericDictionary(storage);
-                menu();
-            }
-            else {System.out.println("Введите число 1 или 2 !!!!");}
         }
     }
 
@@ -37,29 +42,29 @@ public class DictionaryConsoleApp {
         menu:
         while (true) {
             System.out.println("""
-                1 - Получить все записи
-                2 - Получить запись по ключу
-                3 - Добавить запись
-                4 - Удалить запись
-                5 - Выйти в главное меню
-                """);
+                    1 - Получить все записи
+                    2 - Получить запись по ключу
+                    3 - Добавить запись
+                    4 - Удалить запись
+                    5 - Выйти в главное меню
+                    """);
             String choice = consoleIn.readLine();
             switch (choice) {
                 case "1" -> {
                     getAll();
                 }
-                 case "2" -> {
+                case "2" -> {
                     getByKey();
-                 }
-                 case "3" -> {
+                }
+                case "3" -> {
                     put();
-                 }
-                 case "4" -> {
+                }
+                case "4" -> {
                     remove();
-                 }
-                 case "5" -> {
+                }
+                case "5" -> {
                     break menu;
-                 }
+                }
             }
         }
     }
@@ -69,15 +74,14 @@ public class DictionaryConsoleApp {
                 .forEach((key, value) -> System.out.println(key + ": " + value));
     }
 
-    public void  getByKey() throws IOException {
+    public void getByKey() throws IOException {
         System.out.println("Введите ключ");
         String key = consoleIn.readLine();
         String value;
         try {
             value = dictionary.getByKey(key);
             System.out.println(value);
-        }
-        catch (DictionaryKeyNotFoundException e) {
+        } catch (DictionaryKeyNotFoundException e) {
             System.out.println("Ошибка: " + e.getMessage());
         }
     }
@@ -85,10 +89,15 @@ public class DictionaryConsoleApp {
     public void put() throws IOException {
         System.out.println("Введите пару в ключ значение в формате ключ:значение");
         String input = consoleIn.readLine();
-        try {
-            dictionary.put(input.split(":")[0], input.split(":")[1]);
+        String[] parts = input.split(":", 2);
+        if (parts.length != 2) {
+            System.out.println("Неверный формат. Используйте ключ:значение");
+            return;
         }
-        catch (IncorrectDictionaryKeyException | DictionaryStorageException e) {
+        try {
+            dictionary.put(parts[0], parts[1]);
+            System.out.println("Запись успешно добавлена");
+        } catch (IncorrectDictionaryKeyException | DictionaryStorageException e) {
             System.out.println("Ошибка: " + e.getMessage());
         }
     }
@@ -97,5 +106,6 @@ public class DictionaryConsoleApp {
         System.out.println("Введите ключ для удаления записи");
         String key = consoleIn.readLine();
         dictionary.remove(key);
+        System.out.println("Запись успешно удалена");
     }
 }

@@ -1,11 +1,7 @@
 plugins {
     id 'java'
-    id 'application'
-}
-
-application {
-    mainClass = 'lenok.dictService.Main'
-    applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
+    id 'org.springframework.boot' version '2.7.0'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
 }
 
 group = 'lenok.dictService'
@@ -15,20 +11,6 @@ repositories {
     mavenCentral()
 }
 
-dependencies { }
-
-// Установка кодировки для всех задач компиляции
-tasks.withType(AbstractCompile).configureEach {
-    options.encoding = "UTF-8"
-}
-
-// Настройка кодировки для всех задач запуска Java
-tasks.withType(JavaExec).configureEach {
-    systemProperty "file.encoding", "utf-8"
-}
-
-// Конфигурация для задачи run
-tasks.named('run').configure {
-    standardInput = System.in
-    standardOutput = System.out
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
 }
